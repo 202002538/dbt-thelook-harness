@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_order_items_joined
+    description: stg_order_items에 stg_products를 조인하여 상품 정보(원가, 마진 등)를 결합한 모델
+    columns:
+      - name: order_item_id
+        description: 주문 상품 고유 식별자
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: product_id
+      - name: inventory_item_id
+      - name: status
+      - name: created_at
+      - name: shipped_at
+      - name: delivered_at
+      - name: returned_at
+      - name: product_name
+      - name: product_category
+      - name: product_brand
+      - name: cost
+      - name: sale_price
+      - name: margin
+        description: 판매가에서 원가를 차감한 상품별 마진 (sale_price - cost)
+
+  - name: int_user_order_summary
+    description: 사용자별 주문 이력을 집계한 모델 (첫 주문일, 최근 주문일, 총 주문 수)
+    columns:
+      - name: user_id
+        description: 사용자 고유 식별자
+        tests: [unique, not_null]
+      - name: first_order_at
+        description: 해당 사용자의 최초 주문 생성 시각
+        tests: [not_null]
+      - name: last_order_at
+        description: 해당 사용자의 가장 최근 주문 생성 시각
+        tests: [not_null]
+      - name: total_orders
+        description: 해당 사용자의 총 주문 수
+        tests: [not_null]
+
+  - name: int_order_values_aggregated
+    description: 주문별 판매가, 원가, 마진, 상품 수를 집계한 모델
+    columns:
+      - name: order_id
+        description: 주문 고유 식별자
+        tests: [unique, not_null]
+      - name: total_sale_price
+        description: 주문에 포함된 상품들의 판매가 합계
+        tests: [not_null]
+      - name: total_cost
+        description: 주문에 포함된 상품들의 원가 합계
+        tests: [not_null]
+      - name: total_margin
+        description: 주문 전체의 마진 합계 (total_sale_price - total_cost)
+        tests: [not_null]
+      - name: item_count
+        description: 해당 주문에 포함된 상품 수
+        tests: [not_null]

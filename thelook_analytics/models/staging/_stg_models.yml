@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: 원본 users 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: user_id
+        description: 사용자 고유 식별자
+        tests: [unique, not_null]
+      - name: first_name
+        tests: [not_null]
+      - name: last_name
+        tests: [not_null]
+      - name: email
+        tests: [not_null]
+      - name: age
+      - name: gender
+      - name: street_address
+      - name: city
+      - name: state
+      - name: postal_code
+      - name: country
+      - name: latitude
+      - name: longitude
+      - name: traffic_source
+      - name: created_at
+
+  - name: stg_orders
+    description: 원본 orders 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: order_id
+        description: 주문 고유 식별자
+        tests: [unique, not_null]
+      - name: user_id
+        description: 주문을 생성한 사용자 ID
+        tests: [not_null]
+      - name: status
+        tests: [not_null]
+      - name: gender
+      - name: num_of_item
+      - name: created_at
+      - name: shipped_at
+      - name: delivered_at
+      - name: returned_at
+
+  - name: stg_order_items
+    description: 원본 order_items 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: order_item_id
+        description: 주문 상품 고유 식별자 (원본 id)
+        tests: [unique, not_null]
+      - name: order_id
+        description: 해당 상품이 속한 주문 ID
+        tests: [not_null]
+      - name: user_id
+        description: 주문을 생성한 사용자 ID
+        tests: [not_null]
+      - name: product_id
+      - name: inventory_item_id
+      - name: status
+      - name: sale_price
+      - name: created_at
+      - name: shipped_at
+      - name: delivered_at
+      - name: returned_at
+
+  - name: stg_products
+    description: 원본 products 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: product_id
+        description: 상품 고유 식별자 (원본 id)
+        tests: [unique, not_null]
+      - name: distribution_center_id
+      - name: name
+      - name: brand
+      - name: category
+      - name: department
+      - name: sku
+      - name: cost
+      - name: retail_price
+
+  - name: stg_events
+    description: 원본 events 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: event_id
+        description: 이벤트 고유 식별자 (원본 id)
+        tests: [unique, not_null]
+      - name: user_id
+      - name: sequence_number
+      - name: session_id
+      - name: created_at
+      - name: ip_address
+      - name: city
+      - name: state
+      - name: postal_code
+      - name: browser
+      - name: traffic_source
+      - name: uri
+      - name: event_type
+
+  - name: stg_inventory_items
+    description: 원본 inventory_items 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: inventory_item_id
+        description: 재고 상품 고유 식별자 (원본 id)
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: distribution_center_id
+      - name: product_name
+      - name: product_brand
+      - name: product_category
+      - name: product_department
+      - name: sku
+      - name: retail_price
+      - name: cost
+      - name: created_at
+      - name: sold_at
+
+  - name: stg_distribution_centers
+    description: 원본 distribution_centers 테이블에서 컬럼명을 정리한 스테이징 모델
+    columns:
+      - name: distribution_center_id
+        description: 물류 센터 고유 식별자 (원본 id)
+        tests: [unique, not_null]
+      - name: name
+        tests: [not_null]
+      - name: latitude
+      - name: longitude
