@@ -4,6 +4,7 @@
 # GCP service account key files
 *.json
 *.key
+!.claude/settings.json # <--
 
 # dbt profiles (DB credentials)
 profiles.yml
